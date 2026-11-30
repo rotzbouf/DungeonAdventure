@@ -52,7 +52,7 @@ jobs:
 
       # ── 1. Source ────────────────────────────────────────────────────────
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # ── 2. Python ────────────────────────────────────────────────────────
       - name: Set up Python 3.12
