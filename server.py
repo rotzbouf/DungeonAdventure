@@ -18,6 +18,9 @@ import sys
 # Set dummy display/audio drivers BEFORE pygame is imported anywhere.
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+# Keep SDL from installing its own SIGINT/SIGTERM handlers. Otherwise a
+# headless server ignores SIGTERM (systemctl stop, docker stop, kill).
+os.environ.setdefault("SDL_NO_SIGNAL_HANDLERS", "1")
 
 # Ensure the project root is on the path when invoked as "python server.py"
 sys.path.insert(0, os.path.dirname(__file__))
