@@ -23,3 +23,19 @@ jobs:
         run: python -m compileall -q .
       - name: Lint (syntax errors and undefined names)
         run: ruff check --select E9,F63,F7,F82 --output-format github .
+
+  smoke:
+    # Catches what the syntax check cannot: broken dependencies (e.g. after a
+    # Dependabot bump), startup crashes and a broken multiplayer handshake.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Smoke test (imports, client start, server + client connect, SIGTERM)
+        run: python .github/scripts/smoke_test.py
