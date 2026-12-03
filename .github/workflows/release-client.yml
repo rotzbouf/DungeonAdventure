@@ -34,7 +34,7 @@ jobs:
             asset_name: DungeonAdventure-windows-x86_64.zip
 
           # ── macOS Apple Silicon (arm64) ────────────────────────────────────
-          - os:         macos-14
+          - os:         macos-15
             label:      macOS arm64
             exe:        dist/DungeonAdventure
             asset_name: DungeonAdventure-macos-arm64.zip

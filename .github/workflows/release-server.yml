@@ -43,7 +43,7 @@ jobs:
             asset_name: DungeonAdventure-Server-windows-x86_64.zip
 
           # ── macOS arm64 ───────────────────────────────────────────────────
-          - os:         macos-14
+          - os:         macos-15
             label:      macOS arm64
             exe:        dist/DungeonAdventure-Server
             asset_name: DungeonAdventure-Server-macos-arm64.tar.gz
